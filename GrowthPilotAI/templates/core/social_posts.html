@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Planner | GrowthPilot AI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Social Media Content Planner</h2>
+            <p class="text-muted">
+                Create and organize your social media content.
+            </p>
+        </div>
+
+        <a href="{% url 'add_social_post' %}" class="btn btn-success">
+            + Create Post
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Post Title</th>
+                            <th>Platform</th>
+                            <th>Content</th>
+                            <th>Scheduled Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for post in posts %}
+                        <tr>
+                            <td>{{ post.title }}</td>
+                            <td>{{ post.platform }}</td>
+                            <td>{{ post.content|truncatechars:60 }}</td>
+                            <td>{{ post.scheduled_date }}</td>
+                            <td>
+                                {% if post.status == 'Published' %}
+                                    <span class="badge bg-success">Published</span>
+                                {% elif post.status == 'Scheduled' %}
+                                    <span class="badge bg-primary">Scheduled</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Draft</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if post.status != 'Published' %}
+                                <form method="POST"
+                                      action="{% url 'publish_social_post' post.id %}"
+                                      class="d-inline">
+                                    {% csrf_token %}
+                                    <button class="btn btn-sm btn-success">
+                                        Mark Published
+                                    </button>
+                                </form>
+                                {% endif %}
+
+                                <form method="POST"
+                                      action="{% url 'delete_social_post' post.id %}"
+                                      class="d-inline">
+                                    {% csrf_token %}
+                                    <button class="btn btn-sm btn-danger">
+                                        Delete
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4">
+                                No social media posts created yet.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            <a href="/" class="btn btn-outline-secondary">
+                Back to Dashboard
+            </a>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

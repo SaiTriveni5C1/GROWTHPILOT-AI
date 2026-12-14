@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Business Analytics | GrowthPilot AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-light">
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Business Analytics Dashboard</h2>
+            <p class="text-muted">
+                Track your business performance using real data.
+            </p>
+        </div>
+
+        <a href="/" class="btn btn-outline-secondary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <p class="text-muted">Total Leads</p>
+                <h2 class="text-primary">{{ total_leads }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <p class="text-muted">Converted Leads</p>
+                <h2 class="text-success">{{ converted_leads }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <p class="text-muted">Conversion Rate</p>
+                <h2 class="text-success">{{ conversion_rate }}%</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <p class="text-muted">Pending Follow-ups</p>
+                <h2 class="text-warning">{{ pending_followups }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <p class="text-muted">Completed Follow-ups</p>
+                <h2 class="text-success">{{ completed_followups }}</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <p class="text-muted">Social Media Posts</p>
+                <h2 class="text-primary">{{ total_posts }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-4">
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+                <h5 class="mb-3">Lead Status Distribution</h5>
+                <canvas id="leadChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+                <h5 class="mb-3">Social Media Platform Distribution</h5>
+                <canvas id="platformChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{{ lead_status_data|json_script:"lead-data" }}
+{{ platform_data|json_script:"platform-data" }}
+
+<script>
+
+const leadData = JSON.parse(
+    document.getElementById('lead-data').textContent
+);
+
+const platformData = JSON.parse(
+    document.getElementById('platform-data').textContent
+);
+
+new Chart(document.getElementById('leadChart'), {
+    type: 'doughnut',
+    data: {
+        labels: leadData.map(item => item.status),
+        datasets: [{
+            data: leadData.map(item => item.total)
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+new Chart(document.getElementById('platformChart'), {
+    type: 'bar',
+    data: {
+        labels: platformData.map(item => item.platform),
+        datasets: [{
+            label: 'Number of Posts',
+            data: platformData.map(item => item.total)
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: {
+                    precision: 0
+                }
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>
