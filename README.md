@@ -1,4 +1,4 @@
-# 🚀 GrowthPilot AI
+# GrowthPilot AI
 ### AI-Powered Business Growth & Marketing Automation Platform
 
 GrowthPilot AI is a web-based platform designed to simplify business growth and marketing activities. It brings lead management, customer follow-ups, social media planning, marketing content generation, campaign planning, and business analytics into one centralized dashboard.
